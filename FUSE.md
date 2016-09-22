@@ -59,7 +59,7 @@ gcc fusexmp.c -I../../include -D_FILE_OFFSET_BITS=64 -L. -lcygdokanfuse1 -o fuxe
 ```
 Run
 ```
-.\fusexmp.exe m       # Mount a clone of Cygwin / as drive M:\
+./fusexmp.exe m       # Mount a clone of Cygwin / as drive M:\
 ```
 
 ## Using FUSE in other languages
