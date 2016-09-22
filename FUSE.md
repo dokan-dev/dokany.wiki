@@ -33,7 +33,7 @@ The table bellow describes the approximate mapping required if you attempt to po
 | fuse_operations::statfs | DOKAN_OPERATIONS::GetDiskFreeSpace <br /> DOKAN_OPERATIONS::GetVolumeInformation |
 
 #### Rename & Remove issue
-Depending of your FUSE implementation, it is posible that you have an error when you try to rename or remove a file.
+Depending of your FUSE implementation, it is possible that you have an error when you try to rename or remove a file.
 This is happening because Linux & Windows handle differently how a file is rename & removed. See
 https://github.com/dokan-dev/dokany/issues/178#issuecomment-187881947 for more informations.
 
@@ -55,11 +55,11 @@ Be aware that *cygdokanfuse1.dll* has dependencies to *cygwin1.dll*, *cyggcc_s-s
 
 As a sample, to build fusexmp (mirror sample on libfuse project or /samples/fuse_mirror/) use the following command line:
 ```
-gcc fusexmp.c -I/dokany/dokan_fuse/include -D_FILE_OFFSET_BITS=64 -L/dokany/dokan_fuse -lcygdokanfuse1
+gcc fusexmp.c -I../../include -D_FILE_OFFSET_BITS=64 -L. -lcygdokanfuse1 -o fuxexmp.exe
 ```
 Run
 ```
-.\a.exe m //Mount a clone of C:\ into new M:\ device
+.\fusexmp.exe m       # Mount a clone of Cygwin / as drive M:\
 ```
 
 ## Using FUSE in other languages
