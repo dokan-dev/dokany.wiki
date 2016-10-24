@@ -18,7 +18,7 @@ The Dokan driver can not be installed as an upgrade becausee it requires an inte
 
 If your setup includes an older compatible Dokan version it should skip attempting to install the obsolete version. WiX bundles check for obsolete MSI versions automatically.
 
-### Dokan Version considerations
+### Dokan version considerations
 Dokan Kernel driver and library use a global device name to communicate. This device name contains the MAJOR version at the end (i.e. Dokan1). This means different Dokan MAJOR versions can be installed side by side.
 For example, legacy 0.6.0 Dokan can be used on the same system where 1.0.0 Dokan version is installed.
 
