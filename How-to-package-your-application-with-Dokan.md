@@ -8,20 +8,27 @@ Given a version number MAJOR.MINOR.PATCH, increment the:
 
 MAJOR version is embedded in Dokan library (dokan1.dll) and kernel (dokan1.sys) names.
 
-### Dokan Installer
-Dokan Kernel and library use a global device name to communicate. This device name contains the MAJOR version at the end. This make all Dokan MAJOR version can be installed side by side to any different MAJOR Dokan version.
+### MSI files and WiX
+Dokan releases include two MSI setup files for the x64 and x86 drivers. You can include just the MSI files in your project but keep in mind other software required by Dokan as demonstrated in the dokan_wix\Bootstrapper\Bundle.wxs file (i.e. Visual Studio 2015 redist files, various Windows KB updates).
+
+To add the MSIs into your own WiX bundle you can copy the MsiPackage lines for Dokan_x86.msi and Dokan_x64.msi from the Dokan bundle.wxs.
+
+## Check for previous Dokan installations
+The Dokan driver can not be installed as an upgrade becausee it requires an intermittent reboot for the uninstall of an existing version. Your bootstrapper or setup executable should check for previous Dokan installations or at least correctly interpret the corresponding MSI error, the MSI will return error code 1603.
+
+If your setup includes an older compatible Dokan version it should skip attempting to install the obsolete version. WiX bundles check for obsolete MSI versions automatically.
+
+### Dokan Version considerations
+Dokan Kernel driver and library use a global device name to communicate. This device name contains the MAJOR version at the end (i.e. Dokan1). This means different Dokan MAJOR versions can be installed side by side.
 For example, legacy 0.6.0 Dokan can be used on the same system where 1.0.0 Dokan version is installed.
 
-On another side, two dokan installer of the the MAJOR version and different MINOR version cannot be installed side by side. Only one of these installers can be installed.
+Two dokan installers with the same MAJOR version and different MINOR version cannot be installed side by side. Only one of these installers can be installed.
 
-Dokan installers require a reboot to fully unload and removed the driver. This behavior will be fixed when Dokan supports PnP.
+Dokan installers require a reboot to fully unload and uninstall the driver file. This behavior might be fixed in the future if and when Dokan supports PnP. 
 
-### Dokan applications
-Dokan install the library in system32 in purpose to be used by all Dokan applications.
-
-BUT since it is possible that Dokan library will be updated by a another Dokan application, the update will probably break link dependency to your application. Therefore it is highly recommended embedding the dokan1.dll in your application folder.
-Doing this will give the ability of your application to run safely on all MAJOR versions equal to the library you embed.
-
-Your installer should install Dokan only if it is not already installed or if you have a newer Dokan version you would like to update it for features and fixes requirements.
 Your installer should only remove Dokan if you are sure that no other applications are using it. See https://github.com/dokan-dev/dokany/issues/322
 
+### Dokan application considerations
+Dokan installs the library in {windir}\system32 on purpose to be used by all installed Dokan applications.
+
+BUT since it is possible that Dokan library will be updated by another Dokan application, the update might break link dependency to your application. Therefore it is highly recommended embedding the dokan1.dll in your application folder. Doing this will retain compatibility of your application with all MAJOR versions equal to the library you embed.
