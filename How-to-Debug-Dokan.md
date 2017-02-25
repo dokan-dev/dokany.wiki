@@ -21,7 +21,14 @@ Windows Registry Editor Version 5.00
 "IHVDRIVER"=dword:0000000d
 ```
 
-Then run this command to enable debug mode: `bcdedit -debug on`
+Then run this command to enable debug mode:
+`bcdedit -debug on`
+
+If you want to use selfsigned certificats:
+```
+bcdedit -set loadoptions DDISABLE_INTEGRITY_CHECKS
+bcdedit -set TESTSIGNING ON
+```
 
 You must reboot for these changes to take effect.
 
