@@ -62,6 +62,32 @@ Run
 ./fusexmp.exe m       # Mount a clone of Cygwin / as drive M:\
 ```
 
+#### mingw-w64
+
+mingw-w64 compilers are available on many linux distributions and can be used to cross-compile Dokan FUSE.
+If you compile your FUSE program with mingw-w64, you have to use *struct FUSE_STAT* instead of *struct stat* in your FUSE program.
+
+You may need a cmake Toolchain file for cross-compilation, here is an example for x86_64-w64-mingw32:
+```
+set(CMAKE_SYSTEM_NAME Windows)
+set(TOOLCHAIN_PREFIX x86_64-w64-mingw32)
+
+# The following line links the shared library libdokanfuse1.dll statically, so it won't depend on any additional dlls.
+set(CMAKE_SHARED_LINKER_FLAGS "-static -static-libgcc -static-libstdc++" CACHE STRING "" FORCE)
+
+set(CMAKE_C_COMPILER ${TOOLCHAIN_PREFIX}-gcc)
+set(CMAKE_CXX_COMPILER ${TOOLCHAIN_PREFIX}-g++)
+set(CMAKE_RC_COMPILER ${TOOLCHAIN_PREFIX}-windres)
+```
+For other mingw32-w64 compilers, just adjust TOOLCHAIN_PREFIX.
+
+Then, you can build it as follows:
+```
+cd dokan_fuse/
+cmake -DCMAKE_TOOLCHAIN_FILE="your_toolchain_file.cmake"
+make
+```
+
 ## Using FUSE in other languages
 | Language | Project |
 |---|---|
