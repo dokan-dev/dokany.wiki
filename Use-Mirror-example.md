@@ -7,13 +7,22 @@ You can also build it from the source with Visual Studio.
 
 ### Usage
 ```
-/r RootDirectory (ex. /r c:\\test)
-/l DriveLetter (ex. /l m)
-/t ThreadCount (ex. /t 5)
-/d (enable debug output)
-/s (use stderr for output)
-/n (use network drive)
-/m (use removable drive)
+  /r RootDirectory (ex. /r c:\test)              Directory source to mirror.
+  /l MountPoint (ex. /l m)                       Mount point. Can be M:\ (drive letter) or empty NTFS folder C:\mount\dokan .
+  /t ThreadCount (ex. /t 5)                      Number of threads to be used internally by Dokan library.
+                                                 More threads will handle more event at the same time.
+  /d (enable debug output)                       Enable debug output to an attached debugger.
+  /s (use stderr for output)                     Enable debug output to stderr.
+  /n (use network drive)                         Show device as network device.
+  /m (use removable drive)                       Show device as removable media.
+  /w (write-protect drive)                       Read only filesystem.
+  /o (use mount manager)                         Register device to Windows mount manager.
+                                                 This enables advanced Windows features like recycle bin and more...
+  /c (mount for current session only)            Device only visible for current user session.
+  /u (UNC provider name ex. \localhost\myfs)     UNC name used for network volume.
+  /a Allocation unit size (ex. /a 512)           Allocation Unit Size of the volume. This will behave on the disk file size.
+  /k Sector size (ex. /k 512)                    Sector Size of the volume. This will behave on the disk file size.
+  /i (Timeout in Milliseconds ex. /i 30000)      Timeout until a running operation is aborted and the device is unmounted.
 ```
 
 ### Command line example
