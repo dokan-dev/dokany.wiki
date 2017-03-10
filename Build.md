@@ -11,6 +11,7 @@
   * SIGNTOOL - Signtool.exe path (ex: C:\Program Files (x86)\Windows Kits\10\bin\x64\signtool.exe)
   * CERTISSUER - Certificat issuer name
   * ADDITIONALCERT - Your certificat path 
+  * EV_CERTISSUER - Certificat issuer name for EV sign
  * Navigate to *dokany\dokan_wix* folder and launch `build.bat`.
 
 4 Installers are going to be generated:
