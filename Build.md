@@ -1,12 +1,61 @@
-## Build the driver, libraries and tools
+# Compling Dokany
+
+## User Snapshot
+
+Compiling Dokany is only necessary, when doing your own changes to the source code. At each commit on the repository and for every pull request, [Appveyor](https://ci.appveyor.com/project/Maxhy/dokany) is building a Dokan installer that can be used for testing. The installer can be found in the `Artifacts` tab of the build like [here](https://ci.appveyor.com/project/Maxhy/dokany/build/1.0.0-595/job/8ijit6j59gdua1pn/artifacts)
+
+The installer is self signed with certificates that you can find in cert folder.
+To run correctly the installer, you will need to install the Dokan self signed certificates and configure Windows to accept testsigned drivers. The following script will do these steps automatically:
+```
+cd dokany
+Powershell.exe -executionpolicy remotesigned -File .\cert\dokan-import.ps1
+//reboot computer before running dokan installer
+```
+
+## Installing dependencies
+
+In order to compile Dokan, the following software needs to be installed.
+
+* Git (to download the code)
+* [Visual Studio 2015](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) with [SDK 10](https://dev.windows.com/en-us/downloads/windows-10-sdk)
+* [Windows SDK 10.0.14393.0](https://dev.windows.com/en-us/downloads/windows-10-sdk) (for the userspace components)
+* [Windows DDK 10.0.14393.0](https://msdn.microsoft.com/en-us/windows/hardware/hh852365.aspx) (for the driver)
+* An updated version of PowerShell (if running Windows 7)
+
+And optionally:
+* [Wix](http://wixtoolset.org/) (for the installer)
+* [Cygwin](https://cygwin.org/) 32-bit and 64-bit (for compiling Cygwin-versions of dokanfuse)
+  - Additional packages: `cmake` `make` `gcc-core` `gcc-g++` `pkg-config`
+* [MSYS2](http://www.msys2.org/) (for compiling MinGW-versions of dokanfuse)
+  - Additional packages (run in MSYS2-bash): `pacman -S mingw-w64-{x86_64,i686}-toolchain mingw-w64-{x86_64,i686}-cmake`
+* [Doxygen](http://www.stack.nl/~dimitri/doxygen/download.html) Doxygen (for generating documentation from source code)
+
+## Directory Structure
+
+* documentations: Doxygen documentation
+* dokan: dokan1.dll userspace library
+* dokan_control: userspace program dokanctl.exe, used for unmounting, listing mountpoints etc.
+* dokan_fuse: userspace wrapper library dokanfuse1.dll implementing the FUSE API known from POSIX-OSes (Linux, MacOS, BSD...)
+* dokan_np: userspace network provider dokannp1.dll, needed for mounting as network share or network drive
+* dokan_vsix: Visual Studio template
+* dokan_wix: Installer
+* samples: Mirror example programs
+* scripts: useful scripts used for testing, continuous integration, environment setup
+* sys: dokan1.sys Windows Kernel driver
+
+## Compiling
+
+### Getting the code
+
+### Build the driver, libraries and tools
  * Clone git repository with `git clone https://github.com/dokan-dev/dokany.git`
- * Download [Visual Studio 2015](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) with [SDK 10](https://dev.windows.com/en-us/downloads/windows-10-sdk) & [WDK 10](https://msdn.microsoft.com/en-us/windows/hardware/hh852365.aspx) then install both, Visual Studio first.
  * Navigate to *dokany* folder and open *dokan.sln* solution file with Visual Studio.
- * If using VS Professional, on VS menu select *BUILD => Batch Build...* then check all Win32/x64 Release configuration and click on *Generate*. Otherwise you can also build all platform by running *build.bat*.
+ * If using VS Professional, on VS menu select *BUILD => Batch Build...* then check all Win32/x64 Release configuration and click on 
+ * Generate*. The batch-script `build.bat` will build for everything all platforms, except the installer and the documentation.
  * All drivers, libraries and tools will be compiled. You can [install them](Installation#manual-installation).
 
-## Build the installer
- * Download and install [WiX](http://wixtoolset.org/releases/)
+### Build the installer
+
  * Add the needed environment variables for installer signature (only needed for Release build)
   * SIGNTOOL - Signtool.exe path (ex: C:\Program Files (x86)\Windows Kits\10\bin\x64\signtool.exe)
   * CERTISSUER - Certificat issuer name
@@ -35,15 +84,3 @@ Bcdedit.exe -set TESTSIGNING ON
 ```
 If you don't want to purchase a kernel code-signing certificate, you can [download](https://github.com/dokan-dev/dokany/releases) and use released signed binaries version of Dokan.
 
-## User Snapshot
-
-At each commit on the repository, Appveyor is building a Dokan installer that can be used for testing.
-The installer can be found in the `Artifacts` tab of the build like [here](https://ci.appveyor.com/project/Maxhy/dokany/build/1.0.0-595/job/8ijit6j59gdua1pn/artifacts)
-
-The installer is self signed with certificates that you can find in cert folder.
-To run correctly the installer, you will need the first time to install the Dokan self signed certificates
-```
-cd dokany
-Powershell.exe -executionpolicy remotesigned -File .\cert\dokan-import.ps1
-//reboot computer before running dokan installer
-```
