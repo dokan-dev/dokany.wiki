@@ -17,9 +17,9 @@ Powershell.exe -executionpolicy remotesigned -File .\cert\dokan-import.ps1
 In order to compile Dokan, the following software needs to be installed.
 
 * Git (to download the code)
-* [Visual Studio 2015](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
-* [Windows SDK 10.0.14393.0](https://dev.windows.com/en-us/downloads/windows-10-sdk) (for the userspace components)
-* [Windows DDK 10.0.14393.0](https://msdn.microsoft.com/en-us/windows/hardware/hh852365.aspx) (for the driver)
+* [Visual Studio 2017](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
+* [Windows SDK 10.0.16299.0](https://dev.windows.com/en-us/downloads/windows-10-sdk) (for the userspace components)
+* [Windows DDK 10.0.16299.0](https://msdn.microsoft.com/en-us/windows/hardware/hh852365.aspx) (for the driver)
 * An updated version of PowerShell (if running Windows 7)
 
 And optionally:
