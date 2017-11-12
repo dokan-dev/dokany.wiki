@@ -9,7 +9,7 @@ Given a version number MAJOR.MINOR.PATCH, increment the:
 MAJOR version is embedded in Dokan library (dokan1.dll) and kernel (dokan1.sys) names.
 
 ### MSI files and WiX
-Dokan releases include two MSI setup files for the x64 and x86 drivers. You can include just the MSI files in your project but keep in mind other software required by Dokan as demonstrated in the dokan_wix\Bootstrapper\Bundle.wxs file (i.e. Visual Studio 2015 redist files, various Windows KB updates).
+Dokan releases include two MSI setup files for the x64 and x86 drivers. You can include just the MSI files in your project but keep in mind other software required by Dokan as demonstrated in the dokan_wix\Bootstrapper\Bundle.wxs file (i.e. Visual Studio 2017 redist files, various Windows KB updates).
 
 To add the MSIs into your own WiX bundle you can copy the MsiPackage lines for Dokan_x86.msi and Dokan_x64.msi from the Dokan bundle.wxs.
 
