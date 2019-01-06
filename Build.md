@@ -24,7 +24,7 @@ In order to compile Dokan, the following software needs to be installed.
 
 And optionally:
 * [Wix](http://wixtoolset.org/) (for the installer)
-* [Cygwin](https://cygwin.org/) 32-bit and 64-bit (for compiling Cygwin-versions of dokanfuse)
+* [Cygwin](https://cygwin.org/) 64-bit (for compiling Cygwin-versions of dokanfuse)
   - Additional packages: `cmake` `make` `gcc-core` `gcc-g++` `pkg-config`
 * [MSYS2](http://www.msys2.org/) (for compiling MinGW-versions of dokanfuse)
   - Additional packages (run in MSYS2-bash): `pacman -S mingw-w64-{x86_64,i686}-toolchain mingw-w64-{x86_64,i686}-cmake`
