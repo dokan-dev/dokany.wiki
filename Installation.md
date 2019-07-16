@@ -7,6 +7,21 @@ Be aware that versions >= 0.8.0 are incompatible with previous ones. Concretely,
  - [0.7.4](https://github.com/dokan-dev/dokany/releases/tag/v0.7.4) for Windows 10, Windows 8.1, Windows 8 and Windows 7
  - [0.6.0](https://github.com/dokan-dev/dokany/releases/tag/0.6.0) for Windows Vista and Windows XP
 
+## Different installer
+
+Each release will have 6 different installer:
+
+Name | Type | x86 | x64 | Redistributable packaged 
+--- | --- | --- | --- | ---
+`DokanSetup.exe` | Release |  X | X | -
+`DokanSetup_redist.exe` | Release | X | X | X 
+`DokanSetupDbg.exe` | Debug | X | X | -
+`DokanSetupDbg_redist.exe` | Debug | X | X | X 
+`Dokan_x64.msi` | Release | - | X | -
+`Dokan_x86.msi` | Release | X | - | -
+
+MSI packages are made to be integrated to third part install. See [MSI files and WiX](https://github.com/dokan-dev/dokany/wiki/How-to-package-your-application-with-Dokan#msi-files-and-wix)
+
 ## Components of the Library
 When the installer executes, it will install Dokan file system driver
 (dokan1.sys), register Dokan mount service (mounter.exe) and several
