@@ -35,7 +35,7 @@ You must reboot for these changes to take effect.
 ##### Dokan sys
 You need to run this command at launch of Dokan (or Windows boot).
 
-`dokanctl.exe /d 9`
+`dokanctl.exe /d 7`
 
 #### Get logs
 Download [DbgView](https://technet.microsoft.com/en-us/library/bb896647.aspx).
