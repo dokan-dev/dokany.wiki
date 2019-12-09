@@ -11,7 +11,7 @@ Debug output are only enable in debug build. You will need to install the debug 
 
 After we will need to enable DbgPrint Output into Windows and dokan sys.
 
-##### Windows
+##### Windows Configuration
 As explain on [OSROnline](https://www.osronline.com/article.cfm?article=295), you will need to create the key `Debug Print Filter` (if it already does not exist) and the DWORD `IHVDRIVER` = 0x0d.
 
 ```
@@ -23,6 +23,8 @@ Windows Registry Editor Version 5.00
 
 Then run this command to enable debug mode:
 `bcdedit -debug on`
+
+#### Self sign build
 
 If you want to use selfsigned certificats:
 ```
