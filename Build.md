@@ -18,8 +18,8 @@ In order to compile Dokan, the following software needs to be installed.
 
 * Git (to download the code)
 * [Visual Studio 2019](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
-* [Windows SDK 10.0.18362.0](https://dev.windows.com/en-us/downloads/windows-10-sdk) (for the userspace components)
-* [Windows DDK 10.0.18362.0](https://msdn.microsoft.com/en-us/windows/hardware/hh852365.aspx) (for the driver)
+* Select [Windows 10 SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk/) component during Visual Studio install or from the Tools menu
+* [WDK 10](https://msdn.microsoft.com/en-us/windows/hardware/hh852365.aspx) (for the driver)
 * [An updated version of PowerShell](https://aka.ms/wmf5download) (if running Windows 7)
 
 And optionally:
