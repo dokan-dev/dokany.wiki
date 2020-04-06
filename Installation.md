@@ -24,8 +24,7 @@ MSI packages are made to be integrated to third part install. See [MSI files and
 
 ## Components of the Library
 When the installer executes, it will install Dokan file system driver
-(dokan1.sys), register Dokan mount service (mounter.exe) and several
-libraries. The detailed list of files installed is as follows:
+(dokan1.sys) and several libraries. The detailed list of files installed is as follows:
 
 ### System global
  * **SystemFolder\dokan1.dll**
@@ -52,8 +51,8 @@ It is required to restart your computer after uninstallation.
 
 ## Manual installation
 After [build](Build), resulting binaries files are located on *Win32* and *x64* folders.
- * First, copy the driver file *dokan.sys* to `%WINDIR%\system32\drivers`. The driver file is specific to a Windows installation, for Windows 8.1 64-bit you will have to copy the file `x64\Win8.1Release\dokan1.sys` for instance.
+ * First, copy the driver file *dokan.sys* to `%WINDIR%\system32\drivers` that can be found in `x64\Release\Driver\dokan1.sys` for x64 Windows system.
  * Then copy Dokan Library *dokan.dll* and Dokan Network Provider *dokannp1.dll* from `x64\Release` to `%WINDIR%\system32` so it can be called globally by any application (otherwise you will have to put it side-by-side to your application).
- * To run dokan, you will need Packages redistribuables Visual C++. If you have build with Visual Studio 2017, you can download it [here](https://www.microsoft.com/en-us/download/details.aspx?id=48145).
+ * To run dokan, you will need Packages redistribuables Visual C++ version used during the build.
  * Move to `x64\Release`, then install Dokan driver with `dokanctl.exe /i d` and Dokan network provider with `dokanctl.exe /i n` if you want to mount network drive.
  * Develop your file system and [mount it](https://dokan-dev.github.io/dokany-doc/html/).
