@@ -20,6 +20,8 @@ Name | Type | x86 | x64 | Redistributable packaged
 `Dokan_x64.msi` | Release | - | X | -
 `Dokan_x86.msi` | Release | X | - | -
 
+The debug version are not fully signed and might need to [configure](https://github.com/dokan-dev/dokany/wiki/How-to-Debug-Dokan#self-sign-build) your Windows to be able to run.
+
 MSI packages are made to be integrated to third part install. See [MSI files and WiX](https://github.com/dokan-dev/dokany/wiki/How-to-package-your-application-with-Dokan#msi-files-and-wix)
 
 ## Components of the Library
