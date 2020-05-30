@@ -1,3 +1,8 @@
+### MemFS
+You can use `/s` options to enable debug output to stderr.
+
+`memfs.exe /d /l m`
+
 ### MirrorFS
 You can use `/d /s` options to enable debug output to stderr.
 
