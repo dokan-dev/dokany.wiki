@@ -25,14 +25,14 @@ Mount a virtual drive as drive of letter `M:\`.
 
 Mount as removable drive
 
-`mirror.exe /m /l m`
+`memfs.exe /m /l m`
 
 Mount as network drive
 
-`mirror.exe /n /l m`
+`memfs.exe /n /l m`
 
 Enable debug output stderr
 
-`mirror.exe /d /l m`
+`memfs.exe /d /l m`
 
 Note: To unmount the drive, just press `CTRL + C` in the console.
