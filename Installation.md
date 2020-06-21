@@ -53,8 +53,8 @@ It is required to restart your computer after uninstallation.
 
 ## Manual installation
 After [build](Build), resulting binaries files are located on *Win32* and *x64* folders.
- * First, copy the driver file *dokan.sys* to `%WINDIR%\system32\drivers` that can be found in `x64\Release\Driver\dokan1.sys` for x64 Windows system.
- * Then copy Dokan Library *dokan.dll* and Dokan Network Provider *dokannp1.dll* from `x64\Release` to `%WINDIR%\system32` so it can be called globally by any application (otherwise you will have to put it side-by-side to your application).
+ * First, copy the driver file *dokan1.sys* to `%WINDIR%\system32\drivers` that can be found in `x64\Release\Driver\dokan1.sys` for x64 Windows system.
+ * Then copy Dokan Library *dokan1.dll* and Dokan Network Provider *dokannp1.dll* from `x64\Release` to `%WINDIR%\system32` so it can be called globally by any application (otherwise you will have to put it side-by-side to your application).
  * To run dokan, you will need Packages redistribuables Visual C++ version used during the build.
  * Move to `x64\Release`, then install Dokan driver with `dokanctl.exe /i d` and Dokan network provider with `dokanctl.exe /i n` if you want to mount network drive.
  * Develop your file system and [mount it](https://dokan-dev.github.io/dokany-doc/html/).
