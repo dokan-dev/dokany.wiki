@@ -2,7 +2,7 @@
 Mirror is a simple command-line software that consumes the Dokan C API.
 It simply mirrors an existing folder in a dokan virtual drive by forwarding every IO call received by  the virtual driver to the filesystem driver serving the existing folder.
 
-Mirror.exe is embedded with dokan install in `%DokanLibraryEnvPath%\sample\mirror` ~~when the option `Install Dokan development files` is checked during the installation~~.
+Mirror.exe is embedded with dokan install in `%DokanLibrary1%\sample\mirror` ~~when the option `Install Dokan development files` is checked during the installation~~.
 You can also build it from the source with Visual Studio.
 
 ### Usage
