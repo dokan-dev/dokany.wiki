@@ -39,7 +39,7 @@ And optionally:
 * dokan_np: userspace network provider dokannp1.dll, needed for mounting as network share or network drive
 * dokan_vsix: Visual Studio template
 * dokan_wix: Installer
-* samples: Mirror example programs
+* samples: Mirror / Memfs example programs
 * scripts: useful scripts used for testing, continuous integration, environment setup
 * sys: dokan1.sys Windows Kernel driver
 
@@ -58,17 +58,17 @@ And optionally:
 
  * Add the needed environment variables for installer signature (only needed for Release build)
   * SIGNTOOL - Signtool.exe path (ex: C:\Program Files (x86)\Windows Kits\10\bin\x64\signtool.exe)
-  * CERTISSUER - Certificat issuer name
-  * ADDITIONALCERT - Your certificat path 
-  * EV_CERTISSUER - Certificat issuer name for EV sign
- * Navigate to *dokany\dokan_wix* folder and launch `build.bat`.
+  * SHA1_CERTTHUMBPRINT - SHA1 Sign certificat thumb print
+  * SHA2_CERTTHUMBPRINT - SHA2 Sign certificat thumb print
+  * EV_CERTTHUMBPRINT - EV Sign certificat thumb print
+ * Navigate to *dokany* root folder and launch `.\scripts\build_installer.ps1` in a powershell console.
 
-4 Installers are going to be generated:
+2 Installers are going to be generated:
 
-Version | Standard | Redist embedded 
+Version | Name
 --- | --- | --- 
-Release | `DokanSetup.exe` | `DokanSetup_redist.exe`
-Debug | `DokanSetupDbg.exe` | `DokanSetupDbg_redist.exe`
+Release | `DokanSetup.exe`
+Debug | `DokanSetupDbg.exe`
 
 ## Signing
 Signing of user mode files is optional and can be done by any code-signing certificate. It is still recommended as few antivirus programs and company security policies will not allow unsigned file deployment.
