@@ -7,3 +7,4 @@ Dokan C/C++ API described on [this page](https://dokan-dev.github.io/dokany-doc/
  * [Delphi](https://github.com/dokan-dev/dokan-delphi)
  * [Ruby](https://github.com/dokan-dev/dokan-ruby)
  * [Rust](https://github.com/dokan-dev/dokan-rust)
+ * [Ada](http://www.dmitry-kazakov.de/ada/dokan.htm)
