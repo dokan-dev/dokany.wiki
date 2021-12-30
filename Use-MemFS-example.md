@@ -2,14 +2,14 @@
 MemFS is a simple command-line software that consumes the Dokan C API.
 It will create a temporary virtual filesystem that only exist in memory. All the IO on the device are virtually proceed and the result return to the Windows system.
 
-MemFS is embedded with dokan install since Dokan 1.4.0 in `%DokanLibrary1%\sample\memfs`.
+MemFS is embedded with dokan install in `%DokanLibrary2%\sample\memfs`.
 You can also build it from the source with Visual Studio.
 
 ### Usage
 ```
   /l MountPoint (ex. /l m)                       Mount point. Can be M:\ (drive letter) or empty NTFS folder C:\mount\dokan .
-  /t ThreadCount (ex. /t 5)                      Number of threads to be used internally by Dokan library.
-                                                 More threads will handle more event at the same time.
+  /t Single thread                               Only use a single thread to process events.
+                                                 This is highly not recommended as can easily create a bottleneck.
   /d (enable debug output)                       Enable debug output to an attached debugger.
   /n (use network drive)                         Show device as network device.
   /m (use removable drive)                       Show device as removable media.
