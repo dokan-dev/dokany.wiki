@@ -57,7 +57,7 @@ And optionally:
 ### Build the installer
 
  * Add the needed environment variables for installer signature (only needed for Release build)
-  * SIGNTOOL - Signtool.exe path (ex: C:\Program Files (x86)\Windows Kits\10\bin\x64\signtool.exe)
+  * SIGNTOOL - Signtool.exe path (ex: `C:\Program Files (x86)\Windows Kits\10\bin\x64\signtool.exe`)
   * SHA1_CERTTHUMBPRINT - SHA1 Sign certificat thumb print
   * SHA2_CERTTHUMBPRINT - SHA2 Sign certificat thumb print
   * EV_CERTTHUMBPRINT - EV Sign certificat thumb print
@@ -65,10 +65,10 @@ And optionally:
 
 2 Installers are going to be generated:
 
-Version | Name
---- | --- | --- 
-Release | `DokanSetup.exe`
-Debug | `DokanSetupDbg.exe`
+| Version | Name|
+| --- | --- |
+| Release | `DokanSetup.exe`|
+| Debug | `DokanSetupDbg.exe`|
 
 ## Signing
 Signing of user mode files is optional and can be done by any code-signing certificate. It is still recommended as few antivirus programs and company security policies will not allow unsigned file deployment.
