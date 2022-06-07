@@ -10,8 +10,8 @@ This page does not contain the new features / API added in 2.0.0. It just descri
 * `DOKAN_OPERATIONS.FindStreams` has a new parameter `MountPoint` that contains the requested mount point at mount time or a possible new assign drive letter if `DOKAN_OPTION_MOUNT_MANAGER` was used and the requested drive letter was not available.
 * `DokanGetMountPointList` now returns the new `DOKAN_MOUNT_POINT_INFO` struct instead of `DOKAN_CONTROL` which can also be freed by `DokanReleaseMountPointList`.
 * `DokanNotify*` functions now require the `DOKAN_HANDLE` created by the new API `DokanCreateFileSystem`.
-* Previously `FindFilesWithPattern` could return `STATUS_NOT_IMPLEMENTED` and `FindFiles` would be called right after to process the request. This is no longer the case. If `FindFilesWithPattern` is assigned to the `DOKAN_OPERATIONS` struct, it will be called and `STATUS_NOT_IMPLEMENTED` will fail the request. So if `FindFilesWithPattern` is not implemented, it must not be assigned to `DOKAN_OPERATIONS` struct. **Note: This has changed in future release [see next section](https://github.com/dokan-dev/dokany/wiki/Update-Dokan-1.1.0-application-to-Dokany-2.0.0/_edit#moving-from-dokan-2xx-to-250)**.
+* Previously `FindFilesWithPattern` could return `STATUS_NOT_IMPLEMENTED` and `FindFiles` would be called right after to process the request. This is no longer the case. If `FindFilesWithPattern` is assigned to the `DOKAN_OPERATIONS` struct, it will be called and `STATUS_NOT_IMPLEMENTED` will fail the request. So if `FindFilesWithPattern` is not implemented, it must not be assigned to `DOKAN_OPERATIONS` struct. **Note: This has changed in future release [see next section](https://github.com/dokan-dev/dokany/wiki/Update-Dokan-1.1.0-application-to-Dokany-2.0.0/_edit#moving-from-dokan-2xx-to-205)**.
 * It is now mandatory to provide an `DOKAN_OPTIONS.UNCName` when `DOKAN_OPTION_NETWORK` is enabled.
 
-#### Moving from Dokan 2.x.x to 2.5.0:
-* `FindFilesWithPattern` Dokan v1 logic where `STATUS_NOT_IMPLEMENTED` could be returned to force the `FindFiles` usage and let the library do the filtering is again possible since 2.5.0..
+#### Moving from Dokan 2.x.x to 2.0.5:
+* `FindFilesWithPattern` Dokan v1 logic where `STATUS_NOT_IMPLEMENTED` could be returned to force the `FindFiles` usage and let the library do the filtering is again possible.
