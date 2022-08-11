@@ -11,12 +11,20 @@ You can use `/d /s` options to enable debug output to stderr.
 
 ### Dokan Driver
 
-#### Enable logs
+#### Logs on Release build
+It is possible to have the driver logs forwarded to the Dokan library for print even in release build. Not all print will be available and it can slow down the library but it is a great solution when having an issue on an environment where a debug driver cannot be installed.
+The mount option `DOKAN_OPTION_DISPATCH_DRIVER_LOGS` has to be used to request the driver to forward logs during the time of the mount.
+Or for the mirror sample, this is accessible through the option `/e`:
+
+`mirror.exe /e /d /s /r C:\Users /l m`
+
+#### Logs on Debug build
+##### Enable logs
 Debug output are only enable in debug build. You will need to install the debug version of dokan.
 
 After we will need to enable DbgPrint Output into Windows and dokan sys.
 
-##### Windows Configuration
+###### Windows Configuration
 As explain on [OSROnline](https://www.osronline.com/article.cfm?article=295), you will need to create the key `Debug Print Filter` (if it already does not exist) and the DWORD `IHVDRIVER` = 0x0d.
 
 ```
