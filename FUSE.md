@@ -15,7 +15,7 @@ The table bellow describes the approximate mapping required if you attempt to po
 
 | FUSE | Dokan |
 |---|---|
-| fuse_operations::mknod <br /> fuse_operations::create <br /> fuse_operations::open <br /> fuse_operations::mkdir <br /> fuse_operations::opendir | DOKAN_OPERATIONS::CreateFile <br /> DOKAN_OPERATIONS::OpenDirectory |
+| fuse_operations::mknod <br /> fuse_operations::create <br /> fuse_operations::open <br /> fuse_operations::mkdir <br /> fuse_operations::opendir | DOKAN_OPERATIONS::ZwCreateFile |
 | fuse_operations::release <br /> fuse_operations::releasedir | DOKAN_OPERATIONS::Cleanup |
 | fuse_operations::read | DOKAN_OPERATIONS::ReadFile |
 | fuse_operations::write | DOKAN_OPERATIONS::WriteFile |
