@@ -1,4 +1,4 @@
-# Compling Dokany
+# Compiling Dokany
 
 ## User Snapshot
 
@@ -16,68 +16,75 @@ Powershell.exe -executionpolicy remotesigned -File .\cert\dokan-import.ps1
 
 In order to compile Dokan, the following software needs to be installed.
 
-* Git (to download the code)
-* [Visual Studio 2019](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
-* Select [Windows 10 SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk/) component during Visual Studio install or from the Tools menu
-* [WDK 10](https://msdn.microsoft.com/en-us/windows/hardware/hh852365.aspx) (for the driver)
-* [An updated version of PowerShell](https://aka.ms/wmf5download) (if running Windows 7)
+* Git (to download the code, including submodules)
+* [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) with the following components:
+  - **Desktop development with C++** workload
+  - Spectre-mitigated libraries (MSVC v145)
+  - [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/)
+  - **Windows Driver Kit** (`Component.Microsoft.Windows.DriverKit`) Visual Studio component (required to build the kernel driver `sys`)
+  - *Note:* Visual Studio 2022 can still be used to build the user-mode projects (`dokan`, `dokan_control`, `dokan_np`, `dokan_fuse`, `samples`).
+* WDK NuGet packages (for the kernel driver `sys`, declared in `sys\packages.config`):
+  - Restored automatically by `.\scripts\build.ps1` when `nuget` is available on `PATH`, or manually via `nuget restore .\sys\packages.config -PackagesDirectory .\packages`.
+  - Alternatively, install the matching standalone [WDK](https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk).
 
 And optionally:
-* [Wix](http://wixtoolset.org/) (for the installer)
+* [WiX Toolset v5](https://wixtoolset.org/) (for the installer): `dokan_wix\*.wixproj` use the `WixToolset.Sdk` NuGet package, so no separate WiX installation is required — restoring NuGet packages for `dokan_wix` is sufficient. Building `dokan_wix\SetAssemblyVersion.sln` requires the .NET Framework 4.8 targeting pack.
 * [Cygwin](https://cygwin.org/) 64-bit (for compiling Cygwin-versions of dokanfuse)
   - Additional packages: `cmake` `make` `gcc-core` `gcc-g++` `pkg-config`
-* [MSYS2](http://www.msys2.org/) (for compiling MinGW-versions of dokanfuse)
-  - Additional packages (run in MSYS2-bash): `pacman -S mingw-w64-{x86_64,i686}-toolchain mingw-w64-{x86_64,i686}-cmake`
-* [Doxygen](http://www.stack.nl/~dimitri/doxygen/download.html) Doxygen (for generating documentation from source code)
+* [MSYS2](https://www.msys2.org/) (for compiling MinGW-versions of dokanfuse)
+  - Additional packages (run in MSYS2-bash): `pacman -S mingw-w64-{x86_64,i686}-toolchain mingw-w64-{x86_64,i686}-cmake make`
+* [Doxygen](https://www.doxygen.nl/download.html) (for generating documentation from source code)
 
 ## Directory Structure
 
 * documentations: Doxygen documentation
-* dokan: dokan1.dll userspace library
+* dokan: dokan2.dll userspace library
 * dokan_control: userspace program dokanctl.exe, used for unmounting, listing mountpoints etc.
-* dokan_fuse: userspace wrapper library dokanfuse1.dll implementing the FUSE API known from POSIX-OSes (Linux, MacOS, BSD...)
-* dokan_np: userspace network provider dokannp1.dll, needed for mounting as network share or network drive
+* dokan_fuse: userspace wrapper library dokanfuse2.dll implementing the FUSE API known from POSIX-OSes (Linux, MacOS, BSD...)
+* dokan_np: userspace network provider dokannp2.dll, needed for mounting as network share or network drive
 * dokan_vsix: Visual Studio template
 * dokan_wix: Installer
 * samples: Mirror / Memfs example programs
 * scripts: useful scripts used for testing, continuous integration, environment setup
-* sys: dokan1.sys Windows Kernel driver
+* sys: dokan2.sys Windows Kernel driver
 
 ## Compiling
 
 ### Getting the code
+* Clone git repository (with submodules, e.g. `spdlog` for `dokan_memfs`) with `git clone --recursive https://github.com/dokan-dev/dokany.git`
 
 ### Build the driver, libraries and tools
- * Clone git repository with `git clone https://github.com/dokan-dev/dokany.git`
- * Navigate to *dokany* folder and open *dokan.sln* solution file with Visual Studio.
- * If using VS Professional, on VS menu select *BUILD => Batch Build...* then check all Win32/x64 Release configuration and click on 
- * Generate*. The batch-script `build.bat` will build for everything all platforms, except the installer and the documentation.
- * All drivers, libraries and tools will be compiled. You can [install them](Installation#manual-installation).
+* **From PowerShell (recommended):** Navigate to the *dokany* root folder and run `.\scripts\build.ps1`. It automatically restores the WDK NuGet packages (`nuget restore .\sys\packages.config -PackagesDirectory .\packages`), builds `Win32`, `x64`, and `ARM64` (`Release` and `Debug`), and builds the Cygwin/MSYS2 FUSE libraries if `C:\cygwin64` or `$env:CYGWIN_INST_DIR` is present.
+  - You can scope the build with parameters, e.g. `.\scripts\build.ps1 -BuildPart win -Platforms x64 -Configurations Release`.
+* **From Visual Studio:** First restore the WDK NuGet packages (`nuget restore .\sys\packages.config -PackagesDirectory .\packages`), then open `dokan.sln` in Visual Studio 2026 and build the desired platform/configuration (`x64`, `ARM64`, or `Win32` for user-mode libraries).
+* All drivers, libraries and tools will be compiled. You can [install them](Installation#manual-installation).
 
 ### Build the installer
 
- * Add the needed environment variables for installer signature (only needed for Release build)
-  * SIGNTOOL - Signtool.exe path (ex: `C:\Program Files (x86)\Windows Kits\10\bin\x64\signtool.exe`)
-  * SHA1_CERTTHUMBPRINT - SHA1 Sign certificat thumb print
-  * SHA2_CERTTHUMBPRINT - SHA2 Sign certificat thumb print
-  * EV_CERTTHUMBPRINT - EV Sign certificat thumb print
- * Navigate to *dokany* root folder and launch `.\scripts\build_installer.ps1` in a powershell console.
+* Optional: add the environment variables for signing Release binaries, MSIs, and the WiX v5 bundle (used by `scripts\sign.ps1`, `DokanMSI_{x64,ARM64}.wixproj`, and `dokan_wix\Bootstrapper\Bootstrapper.wixproj`; if left unset, Release/Debug installer builds succeed unsigned):
+  * `SIGNTOOL` - `signtool.exe` path (ex: `C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\signtool.exe`)
+  * `SHA1_CERTTHUMBPRINT` - SHA-1 signing certificate thumbprint (used by `scripts\sign.ps1` and `Bootstrapper.wixproj`)
+  * `SHA2_CERTTHUMBPRINT` - SHA-256 signing certificate thumbprint (used by `scripts\sign.ps1`, `DokanMSI_{x64,ARM64}.wixproj`, and `Bootstrapper.wixproj`)
+  * `EV_CERTTHUMBPRINT` - EV certificate thumbprint (optional; used by `scripts\build_and_release.ps1` to sign `Dokan.cab` for Microsoft Hardware Dev Center submission and by `scripts\sign.ps1` to strip test signatures from `.sys` files)
+  * *Note:* For local test signing using the repository's self-signed certificates (after running `.\cert\dokan-import.ps1`), `.\cert\dokan-sign.ps1` sets `SHA1_CERTTHUMBPRINT` and `SHA2_CERTTHUMBPRINT` to the test certificate thumbprint and runs `.\scripts\sign.ps1`.
+* Navigate to the *dokany* root folder and run `.\scripts\build_and_release.ps1` in a PowerShell console (or, after building `dokan.sln`, restore NuGet packages for the projects under `dokan_wix\` and build `dokan_wix\Dokan_WiX.sln` for `Release` / `Debug` with platform `Mixed Platforms`).
 
-2 Installers are going to be generated:
+The following installers are generated under `dokan_wix\`:
 
-| Version | Name|
+| Version | Name |
 | --- | --- |
-| Release | `DokanSetup.exe`|
-| Debug | `DokanSetupDbg.exe`|
+| Release bundle | `DokanSetup.exe` |
+| Debug bundle | `DokanSetupDbg.exe` |
+| Release MSIs | `Dokan_x64.msi`, `Dokan_ARM64.msi` |
 
 ## Signing
 Signing of user mode files is optional and can be done by any code-signing certificate. It is still recommended as few antivirus programs and company security policies will not allow unsigned file deployment.
 
-Signing of kernel mode files (.sys driver files) became mandatory on recent Windows systems and must be done by a kernel code-signing certificate. On development machine, you can disable this driver signing verification by following [this procedure](https://msdn.microsoft.com/en-us/library/windows/hardware/ff547565(v=vs.85).aspx).
-Or use the self signed test certificate generated by visual studio during the build.
+Signing of kernel mode files (.sys driver files) became mandatory on recent Windows systems and must be done by a kernel code-signing certificate. On development machine, you can enable test-signed drivers by following [this procedure](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/the-testsigning-boot-configuration-option).
+Or use the self signed test certificate generated by Visual Studio during the build.
 ```
-CertMgr.exe /add x64\Win10Debug\dokan1.cer /s /r localMachine root
-CertMgr.exe /add x64\Win10Debug\dokan1.cer /s /r localMachine trustedpublisher
+certutil.exe -addstore root x64\Debug\Driver\dokan2.cer
+certutil.exe -addstore trustedpublisher x64\Debug\Driver\dokan2.cer
 
 Bcdedit.exe -set TESTSIGNING ON
 //Reboot computer to enable the changes
