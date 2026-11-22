@@ -2,7 +2,7 @@
 MemFS is a simple command-line software that consumes the Dokan C API.
 It will create a temporary virtual filesystem that only exist in memory. All the IO on the device are virtually proceed and the result return to the Windows system.
 
-MemFS is embedded with dokan install in `%DokanLibrary2%\sample\memfs`.
+MemFS is embedded with dokan install in `%DokanLibrary3%\sample\memfs`.
 You can also build it from the source with Visual Studio.
 
 ### Usage
