@@ -29,10 +29,11 @@ In order to compile Dokan, the following software needs to be installed.
 
 And optionally:
 * [WiX Toolset v5](https://wixtoolset.org/) (for the installer): `dokan_wix\*.wixproj` use the `WixToolset.Sdk` NuGet package, so no separate WiX installation is required — restoring NuGet packages for `dokan_wix` is sufficient. Building `dokan_wix\SetAssemblyVersion.sln` requires the .NET Framework 4.8 targeting pack.
-* [Cygwin](https://cygwin.org/) 64-bit (for compiling Cygwin-versions of dokanfuse)
+* [Cygwin](https://cygwin.org/) 64-bit (for compiling the 64-bit Cygwin version of dokanfuse)
   - Additional packages: `cmake` `make` `gcc-core` `gcc-g++` `pkg-config`
-* [MSYS2](https://www.msys2.org/) (for compiling MinGW-versions of dokanfuse)
-  - Additional packages (run in MSYS2-bash): `pacman -S mingw-w64-{x86_64,i686}-toolchain mingw-w64-{x86_64,i686}-cmake make`
+* [MSYS2](https://www.msys2.org/) (for compiling the MinGW versions of dokanfuse: `UCRT64` for 64-bit, `MINGW32` for 32-bit)
+  - Additional packages (run in MSYS2 bash): `pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-i686-gcc make`
+  - *Note:* `dokan_fuse\build.ps1` automatically uses a native Windows `cmake.exe` (standalone or from Visual Studio) if `mingw-w64-*-cmake` is not installed. If you only need 64-bit MSYS2, install `mingw-w64-ucrt-x86_64-gcc make` and pass `-Msys2Envs UCRT64`.
 * [Doxygen](https://www.doxygen.nl/download.html) (for generating documentation from source code)
 
 ## Directory Structure
@@ -54,8 +55,9 @@ And optionally:
 * Clone git repository (with submodules, e.g. `spdlog` for `dokan_memfs`) with `git clone --recursive https://github.com/dokan-dev/dokany.git`
 
 ### Build the driver, libraries and tools
-* **From PowerShell (recommended):** Navigate to the *dokany* root folder and run `.\scripts\build.ps1`. It automatically restores the WDK NuGet packages (`nuget restore .\sys\packages.config -PackagesDirectory .\packages`), builds `Win32`, `x64`, and `ARM64` (`Release` and `Debug`), and builds the Cygwin/MSYS2 FUSE libraries if `C:\cygwin64` or `$env:CYGWIN_INST_DIR` is present.
-  - You can scope the build with parameters, e.g. `.\scripts\build.ps1 -BuildPart win -Platforms x64 -Configurations Release`.
+* **From PowerShell (recommended):** Navigate to the *dokany* root folder and run `.\scripts\build.ps1`. It automatically restores the WDK NuGet packages (`nuget restore .\sys\packages.config -PackagesDirectory .\packages`), builds `Win32`, `x64`, and `ARM64` (`Release` and `Debug`), and independently builds the Cygwin (`C:\cygwin64` or `$env:CYGWIN_INST_DIR`) and MSYS2 (`C:\msys64` or `$env:MSYS2_INST_DIR`) FUSE libraries when those toolchains are installed.
+  - You can scope the build with parameters, e.g. `.\scripts\build.ps1 -BuildPart win -Platforms x64 -Configurations Release` (valid `-BuildPart` values: `win`, `cygwin`, `msys2`).
+  - To build only specific FUSE toolchains or MSYS2 environments directly, run `.\dokan_fuse\build.ps1 -Targets cygwin` or `.\dokan_fuse\build.ps1 -Targets msys2 -Msys2Envs UCRT64` (valid `-Msys2Envs` values: `MINGW32`, `UCRT64`, `MINGW64`).
 * **From Visual Studio:** First restore the WDK NuGet packages (`nuget restore .\sys\packages.config -PackagesDirectory .\packages`), then open `dokan.sln` in Visual Studio 2026 and build the desired platform/configuration (`x64`, `ARM64`, or `Win32` for user-mode libraries).
 * All drivers, libraries and tools will be compiled. You can [install them](Installation#manual-installation).
 
