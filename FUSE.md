@@ -2,7 +2,7 @@
 Dokan Fuse is a wrapper library that makes Dokan compatible with FUSE API.
 Now available by default in main source repository and installers, Dokan Fuse comes from an original work of Alex Besogonov, fuse4win project.
 
-To use it, you only have to link with the dynamic library *dokanfuse3.dll* (or *cygdokanfuse3.dll* / *libdokanfuse3.dll* for Cygwin / MSYS2).
+To use it, you only have to link with the dynamic library *dokanfuse3.dll* (or *cygdokanfuse3.dll* / *libdokanfuse3.dll* for Cygwin / MSYS2; replace `3` with `2` in Dokany 2.x releases).
 
 #### TODO
  * Currently special entries '.' and '..' in walk_directory/walk_directory_getdir are not 
@@ -64,7 +64,7 @@ Run:
 
 #### MSYS2 / mingw-w64
 
-Starting with Dokany 3.0.0, the prebuilt MSYS2 libraries target:
+Starting with Dokany 3.0.0 *(upcoming)*, the prebuilt MSYS2 libraries target:
 * **64-bit (`x64\Msys2\libdokanfuse3.dll`, installed to `%DokanLibrary3%\libdokanfuse3.dll`):** MSYS2 **`UCRT64`** (Universal CRT / `ucrtbase.dll`, matching MSYS2's default 64-bit environment).
 * **32-bit (`Win32\Msys2\libdokanfuse3.dll`, installed to `%DokanLibrary3%\x86\libdokanfuse3.dll`):** MSYS2 **`MINGW32`** (`msvcrt.dll`).
 

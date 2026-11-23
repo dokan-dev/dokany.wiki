@@ -2,7 +2,7 @@
 
 Recommended version is the [**latest release**](https://github.com/dokan-dev/dokany/releases/latest).
 
-**Starting with version 3.0.0**, Dokan supports **64-bit Windows 10 (version 1507 or later), Windows 11, and Windows Server 2016 or later** only (`x64` and `ARM64`). `Dokan_x86.msi` and the 32-bit Windows (`x86`) / `ARM32` drivers are no longer provided, while **32-bit applications running on 64-bit Windows (`WOW64`) keep working** (the `Win32` user-mode libraries are included in `Dokan_x64.msi`).
+**Starting with version 3.0.0 (upcoming)**, Dokan supports **64-bit Windows 10 (version 1507 or later), Windows 11, and Windows Server 2016 or later** only (`x64` and `ARM64`). `Dokan_x86.msi` and the 32-bit Windows (`x86`) / `ARM32` drivers are no longer provided, while **32-bit applications running on 64-bit Windows (`WOW64`) keep working** (the `Win32` user-mode libraries are included in `Dokan_x64.msi`).
 
 For older Windows versions or 32-bit Windows systems, please use these versions:
  - **2.3.x** (e.g., [2.3.1.1000](https://github.com/dokan-dev/dokany/releases/tag/v2.3.1.1000)) for Windows 7, Windows 8, Windows 8.1, 32-bit Windows (`Dokan_x86.msi`), or ARM32
@@ -13,7 +13,7 @@ Be aware that versions >= 0.8.0 are incompatible with previous ones. Concretely,
 
 ## Updating from Dokany 2.x to 3.0
 
-Dokany 3.0.0 keeps the **C API unchanged** from 2.x, while bumping the major binary/driver version (`dokan2` -> `dokan3`) to reflect the drop of Windows 7/8/8.1 and 32-bit (`x86`/`ARM32`) kernel drivers:
+Dokany 3.0.0 *(upcoming)* keeps the **C API unchanged** from 2.x, while bumping the major binary/driver version (`dokan2` -> `dokan3`) to reflect the drop of Windows 7/8/8.1 and 32-bit (`x86`/`ARM32`) kernel drivers:
  * **Recompile/relink** your application against `dokan3.lib` (or dynamically load `dokan3.dll` instead of `dokan2.dll`) with the 3.0.0 headers (`DOKAN_VERSION` and `DOKAN_MINIMUM_COMPATIBLE_VERSION` are now `300`).
  * Update any build or script references from `DokanLibrary2*` environment variables (`DokanLibrary2`, `DokanLibrary2_LibraryPath_x64`, `DokanLibrary2_LibraryPath_x86`, `DokanLibrary2_LibraryPath_ARM64`) to `DokanLibrary3*`.
  * Minimum supported OS is now **64-bit Windows 10 (1507+) / Windows 11 / Windows Server 2016+** (`x64` incl. `WOW64` 32-bit user-mode libraries, and `ARM64`).
@@ -21,7 +21,7 @@ Dokany 3.0.0 keeps the **C API unchanged** from 2.x, while bumping the major bin
 
 ## Different installer
 
-Starting with version **3.0.0**, each release provides the following installers (64-bit Windows 10 1507+ / Server 2016+ only):
+Starting with version **3.0.0** *(upcoming)*, each release provides the following installers (64-bit Windows 10 1507+ / Server 2016+ only):
 
 Name | Type | x64 (incl. WOW64 x86 libs) | ARM64
 --- | --- | --- | ---
@@ -37,6 +37,9 @@ The debug version are not fully signed and might need to [configure](https://git
 MSI packages are made to be integrated to third part install. See [MSI files and WiX](https://github.com/dokan-dev/dokany/wiki/How-to-package-your-application-with-Dokan#msi-files-and-wix)
 
 ## Components of the Library
+
+> **Note:** The file and environment variable names below reflect **Dokany 3.0.0 (upcoming)** (`dokan3.*`, `DokanLibrary3*`). For the current **2.3.x** releases, replace `3` with `2` (`dokan2.*`, `DokanLibrary2*`).
+
 When the installer executes, it will install Dokan file system driver
 (dokan3.sys) and several libraries. The detailed list of files installed is as follows:
 

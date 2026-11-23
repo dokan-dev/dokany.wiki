@@ -9,7 +9,7 @@ Given a version number MAJOR.MINOR.PATCH, increment the:
 MAJOR version is embedded in Dokan library (dokan3.dll) and kernel (dokan3.sys) names.
 
 ### MSI files and WiX
-**Starting with version 3.0.0**, Dokan supports **64-bit Windows 10 (version 1507 or later) / Windows 11 / Windows Server 2016 or later** only and includes two MSI setup files: **`Dokan_x64.msi`** and **`Dokan_ARM64.msi`**. **`Dokan_x86.msi` is no longer provided**; 32-bit applications on 64-bit Windows keep working because `Dokan_x64.msi` includes the `Win32` (`WOW64`) user-mode libraries.
+**Starting with version 3.0.0 (upcoming)**, Dokan supports **64-bit Windows 10 (version 1507 or later) / Windows 11 / Windows Server 2016 or later** only and includes two MSI setup files: **`Dokan_x64.msi`** and **`Dokan_ARM64.msi`**. **`Dokan_x86.msi` is no longer provided**; 32-bit applications on 64-bit Windows keep working because `Dokan_x64.msi` includes the `Win32` (`WOW64`) user-mode libraries.
 
 *For older releases (2.3.x and earlier)*, `Dokan_x86.msi` is still provided for 32-bit Windows (and older OS versions such as Windows 7/8/8.1 may also require Windows KB updates and the Visual C++ redistributable matching that release).
 
