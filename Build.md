@@ -2,7 +2,7 @@
 
 ## User Snapshot
 
-Compiling Dokany is only necessary, when doing your own changes to the source code. At each commit on the repository and for every pull request, [AppVeyor](https://ci.appveyor.com/project/Maxhy/dokany) is building a Dokan installer that can be used for testing. The installer can be found by clicking the "All" build configuration and then changing to the "Artifacts" tab on [AppVeyor](https://ci.appveyor.com/project/Maxhy/dokany/branch/master)
+Compiling Dokany is only necessary when doing your own changes to the source code. At each commit on `master` and for every pull request, the GitHub Actions [Build and Test](https://github.com/dokan-dev/dokany/actions/workflows/build-and-test.yml) workflow builds a test-signed Dokan installer (`DokanSetup-<version>.exe`) and archive (`dokan-<version>.zip`) that can be downloaded from the run's **Artifacts** section for testing.
 
 The installer is self signed with certificates that you can find in cert folder.
 To run correctly the installer, you will need to install the Dokan self signed certificates and configure Windows to accept testsigned drivers. The following script will do these steps automatically:
@@ -48,6 +48,7 @@ And optionally:
 * samples: Mirror / Memfs example programs
 * scripts: useful scripts used for testing, continuous integration, environment setup
 * sys: dokan3.sys Windows Kernel driver
+* tests: standalone C++20/GoogleTest NTFS conformance test suite (tests/fstest)
 
 ## Compiling
 

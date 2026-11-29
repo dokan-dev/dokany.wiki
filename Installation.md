@@ -13,8 +13,8 @@ Be aware that versions >= 0.8.0 are incompatible with previous ones. Concretely,
 
 ## Updating from Dokany 2.x to 3.0
 
-Dokany 3.0.0 *(upcoming)* keeps the **C API unchanged** from 2.x, while bumping the major binary/driver version (`dokan2` -> `dokan3`) to reflect the drop of Windows 7/8/8.1 and 32-bit (`x86`/`ARM32`) kernel drivers:
- * **Recompile/relink** your application against `dokan3.lib` (or dynamically load `dokan3.dll` instead of `dokan2.dll`) with the 3.0.0 headers (`DOKAN_VERSION` and `DOKAN_MINIMUM_COMPATIBLE_VERSION` are now `300`).
+Dokany 3.0.0 *(upcoming)* bumps the major binary/driver version (`dokan2` -> `dokan3`), raises the minimum OS floor to 64-bit Windows 10+ / Server 2016+, and introduces a unified NT-native userland C API/ABI (see [`CHANGELOG.md`](https://github.com/dokan-dev/dokany/blob/master/CHANGELOG.md) for the full list of breaking changes):
+ * **Update callbacks and structs for the v3.0 C API/ABI**: include the standalone public header `dokan/dokan.h` (`fileinfo.h` and `public.h` are no longer part of the public SDK), migrate `DOKAN_OPERATIONS` callbacks to the NT-native v3.0 signatures (`DOKAN_FILE_INFORMATION`, `DOKAN_FIND_DATA`, `DOKAN_STREAM_DATA`, `DOKAN_BASIC_INFORMATION`, `SetFileBasicInformation`, `SetFileDisposition`, `MoveFile` with `RenameFlags`, optional `SetValidDataLength`, and `STATUS_MORE_ENTRIES` chunked directory enumeration), and recompile/relink against `dokan3.lib` (or dynamically load `dokan3.dll` instead of `dokan2.dll`) with `DOKAN_VERSION` / `DOKAN_MINIMUM_COMPATIBLE_VERSION` = `300`.
  * Update any build or script references from `DokanLibrary2*` environment variables (`DokanLibrary2`, `DokanLibrary2_LibraryPath_x64`, `DokanLibrary2_LibraryPath_x86`, `DokanLibrary2_LibraryPath_ARM64`) to `DokanLibrary3*`.
  * Minimum supported OS is now **64-bit Windows 10 (1507+) / Windows 11 / Windows Server 2016+** (`x64` incl. `WOW64` 32-bit user-mode libraries, and `ARM64`).
  * Dokany 2.x and 3.0 use separate driver, service, and library names (`dokan2.*` vs `dokan3.*`) and can be installed **side by side** on the same system.
