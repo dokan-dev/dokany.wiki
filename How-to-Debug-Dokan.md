@@ -61,7 +61,7 @@ You should now be able to see DokanFS output!
 #### Crash Report (BSOD)
 After a BSOD, a crash dump is going to be created.
 This file hold all the information of the crash and is very helpful for debugging the driver.
-To get the crash report, you need to open the report (C:\Windows\memory.dmp or C:\Windows\Minidump\LATEST.dmp) with [WinDbg](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063%28v=vs.85%29.aspx), add Dokan and Microsoft debug symbols `File > Symbol File Path` -> `SRV*C:\PathToDokanDbg*http://msdl.microsoft.com/download/symbols` and run the command `!analyze -v`.
+To get the crash report, you need to open the report (C:\Windows\memory.dmp or C:\Windows\Minidump\LATEST.dmp) with [WinDbg](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063%28v=vs.85%29.aspx), add Dokan and Microsoft debug symbols `File > Symbol File Path` -> `SRV*C:\PathToDokanDbg*https://msdl.microsoft.com/download/symbols` and run the command `!analyze -v`.
 
 ### Live Kernel Debugging
 Live kernel debugging has numerous advantages but a second computer is recommended. Bellow the step for kernel debugging a Virtual Machine where Dokan is running.
@@ -77,7 +77,7 @@ On the Virtual Machine:
   * Save changes and power on the VM.
 
 On WinDbg:
- * Configure the symbols, File => Symbol File Path (CTRL + S) and enter the following value: `srv*C:\symbols\ms*http://msdl.microsoft.com/download/symbols`. Confirm.
+ * Configure the symbols, File => Symbol File Path (CTRL + S) and enter the following value: `srv*C:\symbols\ms*https://msdl.microsoft.com/download/symbols`. Confirm.
 It is also recommended to use Checked versions of the operating system to have more information.
  * File => Kernel Debug (CTRL + K)
  * Select *COM* tab

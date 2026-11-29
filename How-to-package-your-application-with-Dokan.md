@@ -1,5 +1,5 @@
 ### Dokan versioning
-Dokan adheres to [Semantic Versioning](http://semver.org/)
+Dokan adheres to [Semantic Versioning](https://semver.org/)
 
 Given a version number MAJOR.MINOR.PATCH, increment the:
 - MAJOR version when incompatible changes in communication between kernel driver and library are made.

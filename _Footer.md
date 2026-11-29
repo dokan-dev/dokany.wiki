@@ -1,2 +1,2 @@
 **Dokan**  
-[Project Home](http://dokan-dev.github.io) | [Wiki](https://github.com/dokan-dev/dokany/wiki) | [Releases](https://github.com/dokan-dev/dokany/releases) | [Issues](https://github.com/dokan-dev/dokany/issues)
+[Project Home](https://dokan-dev.github.io) | [Wiki](https://github.com/dokan-dev/dokany/wiki) | [Releases](https://github.com/dokan-dev/dokany/releases) | [Issues](https://github.com/dokan-dev/dokany/issues)
