@@ -28,7 +28,7 @@ In order to compile Dokan, the following software needs to be installed.
   - Alternatively, install the matching standalone [WDK](https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk).
 
 And optionally:
-* [WiX Toolset v5](https://wixtoolset.org/) (for the installer): `dokan_wix\*.wixproj` use the `WixToolset.Sdk` NuGet package, so no separate WiX installation is required — restoring NuGet packages for `dokan_wix` is sufficient. Building `dokan_wix\SetAssemblyVersion.sln` requires the .NET Framework 4.8 targeting pack.
+* [WiX Toolset v5](https://wixtoolset.org/) (for the installer): `dokan_wix\*.wixproj` use the `WixToolset.Sdk` NuGet package, so no separate WiX installation is required — restoring NuGet packages for `dokan_wix` is sufficient. Version stamping uses PowerShell (`scripts\set_assembly_version.ps1`).
 * [Cygwin](https://cygwin.org/) 64-bit (for compiling the 64-bit Cygwin version of dokanfuse)
   - Additional packages: `cmake` `make` `gcc-core` `gcc-g++` `pkg-config`
 * [MSYS2](https://www.msys2.org/) (for compiling the MinGW versions of dokanfuse: `UCRT64` for 64-bit, `MINGW32` for 32-bit)
@@ -65,12 +65,12 @@ And optionally:
 ### Build the installer
 
 * Optional: add the environment variables for signing Release binaries, MSIs, and the WiX v5 bundle (used by `scripts\sign.ps1`, `DokanMSI_{x64,ARM64}.wixproj`, and `dokan_wix\Bootstrapper\Bootstrapper.wixproj`; if left unset, Release/Debug installer builds succeed unsigned):
-  * `SIGNTOOL` - `signtool.exe` path (ex: `C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\signtool.exe`)
-  * `SHA1_CERTTHUMBPRINT` - SHA-1 signing certificate thumbprint (used by `scripts\sign.ps1` and `Bootstrapper.wixproj`)
-  * `SHA2_CERTTHUMBPRINT` - SHA-256 signing certificate thumbprint (used by `scripts\sign.ps1`, `DokanMSI_{x64,ARM64}.wixproj`, and `Bootstrapper.wixproj`)
+  * `SIGNTOOL` - `signtool.exe` path (ex: `C:\Program Files (x86)\Windows Kits\10\bin\10.0.28000.0\x64\signtool.exe`)
+  * `SHA1_CERTTHUMBPRINT` - optional legacy SHA-1 signing certificate thumbprint (used by `scripts\sign.ps1` and `Bootstrapper.wixproj` for dual-signing; SHA-256 only when unset)
+  * `SHA2_CERTTHUMBPRINT` - SHA-256 signing certificate thumbprint (required by `scripts\sign.ps1`, `DokanMSI_{x64,ARM64}.wixproj`, and `Bootstrapper.wixproj`)
   * `EV_CERTTHUMBPRINT` - EV certificate thumbprint (optional; used by `scripts\build_and_release.ps1` to sign `Dokan.cab` for Microsoft Hardware Dev Center submission and by `scripts\sign.ps1` to strip test signatures from `.sys` files)
-  * *Note:* For local test signing using the repository's self-signed certificates (after running `.\cert\dokan-import.ps1`), `.\cert\dokan-sign.ps1` sets `SHA1_CERTTHUMBPRINT` and `SHA2_CERTTHUMBPRINT` to the test certificate thumbprint and runs `.\scripts\sign.ps1`.
-* Navigate to the *dokany* root folder and run `.\scripts\build_and_release.ps1` in a PowerShell console (or, after building `dokan.sln`, restore NuGet packages for the projects under `dokan_wix\` and build `dokan_wix\Dokan_WiX.sln` for `Release` / `Debug` with platform `Mixed Platforms`).
+  * *Note:* For local test signing using the repository's self-signed certificates (after running `.\cert\dokan-import.ps1`), `.\cert\dokan-sign.ps1` sets `SHA2_CERTTHUMBPRINT` to the test certificate thumbprint and runs `.\scripts\sign.ps1`.
+* Navigate to the *dokany* root folder and run `.\scripts\build_and_release.ps1` in a PowerShell console (requires `SIGNTOOL`, `SHA2_CERTTHUMBPRINT`, `nuget.exe` on `PATH`, 7-Zip, and both Cygwin and MSYS2 `MINGW32`/`UCRT64` toolchains by default; pass `-AllowMissingFuse` for partial local builds without FUSE, or restore NuGet packages for `dokan_wix\` and build `dokan_wix\Dokan_WiX.sln` for `Release` / `Debug` with platform `Mixed Platforms`). For official EV/WHQL releases (which are always built and signed locally outside GitHub Actions), see [`RELEASING.md`](https://github.com/dokan-dev/dokany/blob/master/RELEASING.md).
 
 The following installers are generated under `dokan_wix\`:
 
